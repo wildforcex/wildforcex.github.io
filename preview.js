@@ -1,4 +1,4 @@
-const statusLabels = ["ปกติ", "ไม่ปกติ"];
+const statusLabels = ["Normal", "Abnormal"];
 let lastSnapshot = null;
 
 function setText(id, value) {
@@ -37,7 +37,7 @@ function renderData(data) {
 
 async function loadJson() {
   const response = await fetch("data.json", { cache: "no-store" });
-  if (!response.ok) throw new Error("โหลด data.json ไม่สำเร็จ");
+  if (!response.ok) throw new Error("Failed to load data.json");
 
   const data = await response.json();
   const currentSnapshot = JSON.stringify(data);
@@ -50,7 +50,7 @@ async function loadJson() {
 
 function handleLoadError(error) {
   setText("name", error.message);
-  setText("status", "อ่าน JSON ไม่สำเร็จ");
+  setText("status", "Failed to read JSON");
 }
 
 function startRealtimeUpdates() {

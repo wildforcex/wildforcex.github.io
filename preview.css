@@ -181,6 +181,7 @@ input {
 }
 .dashboard {
   position: relative;
+  container-type: inline-size;
   width: min(100%, 1760px);
   max-width: calc(100vw - 12px);
   min-height: 600px;
@@ -190,6 +191,85 @@ input {
   margin: 0 auto;
   background: url("BG.png") center / cover no-repeat;
   overflow: hidden;
+}
+.artwork-translation {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: #080808;
+  text-align: center;
+  pointer-events: none;
+}
+.artwork-brandline {
+  top: 6.4%;
+  left: 13.1%;
+  width: 37.2%;
+  height: 3.5%;
+  background: #b7b8b8;
+}
+.artwork-banner {
+  top: 6.5%;
+  left: 57.7%;
+  width: 26.6%;
+  height: 12.2%;
+  flex-direction: column;
+  border-radius: 999px;
+  background: #555;
+  color: #fff;
+  font-size: clamp(12px, 2.35cqw, 45px);
+  font-weight: 700;
+  line-height: 1.08;
+}
+.artwork-park-date {
+  top: 54%;
+  left: 3.8%;
+  width: 9%;
+  height: 4.8%;
+  flex-direction: column;
+  border-radius: 999px;
+  background: #fff;
+  font-size: clamp(5px, 0.52cqw, 10px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.artwork-roster-card {
+  top: 60%;
+  left: 3.8%;
+  width: 9%;
+  height: 15%;
+  display: block;
+  overflow: hidden;
+  border-radius: clamp(8px, 1.4cqw, 24px);
+  background: #fff;
+}
+.artwork-roster-caption,
+.artwork-roster-number,
+.artwork-roster-unit {
+  position: absolute;
+  left: 3%;
+  width: 94%;
+  color: #080808;
+  text-align: center;
+}
+.artwork-roster-caption {
+  top: 8%;
+  font-size: clamp(5px, 0.56cqw, 11px);
+  font-weight: 600;
+  line-height: 1.05;
+}
+.artwork-roster-number {
+  top: 21%;
+  font-size: clamp(34px, 4.2cqw, 70px);
+  font-weight: 900;
+  line-height: 1;
+}
+.artwork-roster-unit {
+  bottom: 4%;
+  font-size: clamp(10px, 1.45cqw, 24px);
+  font-weight: 700;
 }
 .info-panel {
   position: absolute;
@@ -202,7 +282,7 @@ input {
   padding: 1.2% 0.8%;
   border: 0;
   border-radius: 20px;
-  background: rgba(216, 218, 217, 0.95);
+  background: #d8dad9;
   color: #111;
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
 }
@@ -476,7 +556,7 @@ input {
     width: 42%;
     padding: 3% 2%;
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.92);
+    background: #fff;
   }
 
   .field {

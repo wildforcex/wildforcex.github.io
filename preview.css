@@ -519,178 +519,210 @@ input {
     display: block;
     width: 100vw;
     min-height: 100vh;
-    overflow: hidden;
-    padding: 0;
+    overflow-x: hidden;
+    padding: 0 14px 24px;
   }
 
-  .dashboard {
-    width: calc(100vw - 10px);
-    max-width: 100vw;
-    min-height: 470px;
-    height: auto;
-    min-width: 0;
+  .page-dashboard > .brand-header {
+    display: flex;
+    width: min(100%, 540px);
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
     margin: 0 auto;
-    background: url("BG.png") center / cover no-repeat;
-    border-radius: 0;
-    overflow: hidden;
+    padding: 14px 0;
   }
 
-  .brand-header {
-    padding: 0.4rem 0.4rem 0.2rem;
-    gap: 0.3rem;
-  }
-
-  .brand-logo-cover {
-    width: min(62vw, 320px);
-    height: clamp(30px, 7vw, 52px);
-  }
-
-  .brand-word {
-    font-size: clamp(20px, 7vw, 42px);
-  }
-
-  .info-panel {
-    position: absolute;
-    top: 31%;
-    left: 7%;
-    width: 42%;
-    padding: 3% 2%;
-    border-radius: 12px;
-    background: #fff;
-  }
-
-  .field {
-    margin-bottom: 4%;
-  }
-
-  .flabel {
-    font-size: 10px;
-  }
-
-  .value,
-  .status-label {
-    font-size: 12px;
-  }
-
-  .status-icon-wrap {
-    width: 26px;
-    height: 26px;
-  }
-
-  .status-icon {
-    font-size: 22px;
-    line-height: 26px;
-  }
-
-  .map-panel {
-    position: absolute;
-    top: 15%;
-    left: 54%;
-    width: 38%;
-    height: 22%;
-  }
-
-  .metric-panel {
-    position: absolute;
-    left: 54%;
-    width: 38%;
-    height: 10%;
-    top: 41%;
-  }
-
-  .hr-panel {
-    top: 50%;
-  }
-
-  .spo2-panel {
-    top: 63%;
-  }
-
-  .metric-value {
+  .brand-shield {
+    width: 44px;
+    height: 50px;
+    flex: 0 0 auto;
+    border-width: 3px;
     font-size: 16px;
   }
 
-  .alert-banner {
-    left: 50%;
-    top: 9%;
-    width: 42%;
-    font-size: 9px;
-    padding: 7px 5px;
-  }
-}
-
-@media (max-width: 480px) {
-  .dashboard {
-    width: 100vw;
-    max-width: 100vw;
-    min-height: 420px;
-    height: auto;
-    aspect-ratio: 1.1 / 1.2;
-  }
-
-  .brand-header {
-    padding-left: 6px;
-    padding-right: 6px;
+  .brand-subtitle {
+    font-size: 10px;
   }
 
   .brand-logo-cover {
-    width: 54vw;
+    width: auto;
+    height: auto;
+    background: none;
+    overflow: visible;
   }
 
-  .info-panel {
-    position: absolute;
-    top: 30%;
-    left: 6%;
-    width: 43%;
-    padding: 3% 2%;
+  .brand-word {
+    position: static;
+    display: inline;
+    color: #111;
+    font-size: clamp(22px, 7vw, 32px);
+    letter-spacing: -0.06em;
+    transform: none;
   }
 
-  .value {
-    font-size: 10px;
-    padding: 3% 5%;
+  .brand-x {
+    position: relative;
+    top: 0;
+    right: auto;
+    display: inline-block;
+    width: 14px;
+    height: 22px;
+    margin-left: 3px;
+    vertical-align: middle;
+    transform: skewX(-32deg);
   }
 
-  .flabel {
-    font-size: 9px;
+  .dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: min(100%, 540px);
+    max-width: 540px;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: auto;
+    margin: 0 auto;
+    padding: 0;
+    background: none;
+    overflow: visible;
   }
 
-  .status-label {
-    font-size: 10px;
-  }
-
-  .map-panel {
-    position: absolute;
-    top: 14%;
-    left: 53%;
-    width: 40%;
-    height: 20%;
-  }
-
-  .metric-panel {
-    position: absolute;
-    left: 53%;
-    width: 40%;
-    height: 9%;
-  }
-
-  .hr-panel {
-    top: 48%;
-  }
-
-  .spo2-panel {
-    top: 61%;
-  }
-
-  .metric-value {
-    font-size: 13px;
+  .artwork-translation,
+  .roster-panel,
+  .active-ranger {
+    display: none;
   }
 
   .alert-banner {
-    left: 51%;
-    width: 42%;
-    top: 8%;
-    font-size: 8px;
-    padding: 6px 4px;
+    position: relative;
+    top: auto;
+    left: auto;
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .info-panel {
+    position: static;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: auto;
+    min-height: 0;
+    padding: 16px;
+    border-radius: 14px;
+    background: #fff;
+  }
+
+  .info-panel .field {
+    margin: 0;
+  }
+
+  .info-panel .field:nth-child(2),
+  .info-panel .field:nth-child(3) {
+    display: none;
+  }
+
+  .info-panel .age {
+    grid-column: 1 / -1;
+  }
+
+  .flabel {
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+
+  .value {
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .status-label {
+    font-size: 14px;
+  }
+
+  .status-icon-wrap {
+    width: 30px;
+    height: 30px;
+  }
+
+  .status-icon {
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  .map-panel {
+    position: relative;
+    grid-column: 1 / -1;
+    top: auto;
+    left: auto;
+    width: auto;
+    height: 240px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #fff;
+  }
+
+  .mapframe {
+    border-radius: 14px;
+  }
+
+  .metric-panel {
+    position: static;
+    top: auto;
+    left: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: auto;
+    height: auto;
+    min-height: 92px;
+    padding: 14px;
+    border-radius: 14px;
+    background: #fff;
+    text-align: center;
+  }
+
+  .metric-panel::before {
+    color: #555;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .metric-value {
+    font-size: 20px;
+  }
+
+  .hr-panel::before {
+    content: "Heart Rate";
+  }
+
+  .spo2-panel::before {
+    content: "SpO2";
+  }
+}
+
+@media (max-width: 360px) {
+  .page-dashboard {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .dashboard {
+    gap: 8px;
+  }
+
+  .info-panel {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .map-panel {
+    height: 210px;
   }
 }
 
